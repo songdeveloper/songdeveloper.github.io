@@ -122,24 +122,6 @@
     gap: 16px;
     flex-wrap: wrap;
   }
-
-  #music {
-    position: fixed;
-    right: 20px;
-    bottom: 20px;
-    width: 44px;
-    height: 44px;
-    border-radius: 50%;
-    border: 1px solid var(--border);
-    background: var(--surface);
-    color: var(--accent);
-    font-size: 18px;
-    cursor: pointer;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, .08);
-  }
-  #music.playing { animation: spin 6s linear infinite; }
-  @media (prefers-reduced-motion: reduce) { #music.playing { animation: none; } }
-  @keyframes spin { to { transform: rotate(360deg); } }
 </style>
 </head>
 <body>
@@ -187,34 +169,23 @@
 <section id="posts">
   <h2>技术文章</h2>
   <div class="posts">
-    <a class="post" href="/2018/08/30/concurrency/"><span>iOS 并发编程</span><time>2018-08</time></a>
-    <a class="post" href="/2018/05/17/automate/"><span>iOS 自动化测试工具安装</span><time>2018-05</time></a>
-    <a class="post" href="/2018/03/30/runloop/"><span>iOS 中的 RunLoop &amp;&amp; Autorelease</span><time>2018-03</time></a>
-    <a class="post" href="/2017/08/29/php/"><span>Mac 配置 Nginx, php-fpm, laravel 开发环境</span><time>2017-08</time></a>
-    <a class="post" href="/2017/03/29/shadowsocks/"><span>ubuntu 安装 shadowsocks</span><time>2017-03</time></a>
-    <a class="post" href="/2017/01/04/audio/"><span>iOS 开发中的音视频</span><time>2017-01</time></a>
-    <a class="post" href="/2016/10/03/dylib/"><span>iOS 中的 dylib</span><time>2016-10</time></a>
-    <a class="post" href="/2015/09/03/optimization/"><span>iOS 程序优化</span><time>2015-09</time></a>
-    <a class="post" href="/2015/06/22/category/"><span>OC 中的 category</span><time>2015-06</time></a>
+    <a class="post" href="/tech-blog/2018/08/30/concurrency/"><span>iOS 并发编程</span><time>2018-08</time></a>
+    <a class="post" href="/tech-blog/2018/05/17/automate/"><span>iOS 自动化测试工具安装</span><time>2018-05</time></a>
+    <a class="post" href="/tech-blog/2018/03/30/runloop/"><span>iOS 中的 RunLoop &amp;&amp; Autorelease</span><time>2018-03</time></a>
+    <a class="post" href="/tech-blog/2017/08/29/php/"><span>Mac 配置 Nginx, php-fpm, laravel 开发环境</span><time>2017-08</time></a>
+    <a class="post" href="/tech-blog/2017/03/29/shadowsocks/"><span>ubuntu 安装 shadowsocks</span><time>2017-03</time></a>
+    <a class="post" href="/tech-blog/2017/01/04/audio/"><span>iOS 开发中的音视频</span><time>2017-01</time></a>
+    <a class="post" href="/tech-blog/2016/10/03/dylib/"><span>iOS 中的 dylib</span><time>2016-10</time></a>
+    <a class="post" href="/tech-blog/2015/09/03/optimization/"><span>iOS 程序优化</span><time>2015-09</time></a>
+    <a class="post" href="/tech-blog/2015/06/22/category/"><span>OC 中的 category</span><time>2015-06</time></a>
   </div>
+  <p style="margin-top:12px;font-size:14px"><a href="/tech-blog/">全部技术文章 →</a></p>
 </section>
 
 <footer>
   <span>© 宋无极</span>
   <span><a href="https://github.com/songdeveloper">github.com/songdeveloper</a></span>
 </footer>
-
-<button id="music" title="播放背景音乐：春庭雪" aria-label="播放/暂停背景音乐">♪</button>
-<!-- 网易云 outer 外链已失效（返回 HTML），音频需自托管：把 mp3 放到仓库 assets/bgm.mp3 -->
-<audio id="bgm" preload="none" loop src="/assets/bgm.mp3"></audio>
-<script>
-  // 浏览器自动播放策略下不做自动播放，首次点击按钮即为用户交互，可直接出声
-  var btn = document.getElementById('music'), audio = document.getElementById('bgm');
-  btn.addEventListener('click', function () {
-    if (audio.paused) { audio.play().then(function () { btn.classList.add('playing'); }); }
-    else { audio.pause(); btn.classList.remove('playing'); }
-  });
-</script>
 
 </body>
 </html>
