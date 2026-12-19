@@ -143,24 +143,24 @@
 <section id="novels">
   <h2>正在连载</h2>
   <div class="novels">
-    <a class="novel" href="/juezhan-yanjing/ch20.html">
+    <a class="novel" data-novel="juezhan-yanjing" href="/juezhan-yanjing/ch40.html">
       <img class="cover" src="covers/juezhan-480.jpg" alt="《决战燕京城》封面：夜色中的北京城楼与锁龙井" width="480" height="640">
       <span>
         <h3>决战燕京城</h3>
         <span class="genre">都市悬疑 · 江湖武侠 · 盗墓</span>
         <p class="desc">一个靠吸取别人悲伤修炼的前端程序员，发现整个北京城建在一座大坟上。</p>
-        <p class="meta">连载中 · 20 章 / 约 3.0 万字</p>
-        <span class="cta">继续阅读 第 20 章 →</span>
+        <p class="meta" data-meta>连载中 · 40 章 / 约 6.3 万字</p>
+        <span class="cta" data-cta>继续阅读 第 40 章 →</span>
       </span>
     </a>
-    <a class="novel" href="/rust-novel/ch25.html">
+    <a class="novel" data-novel="rust-novel" href="/rust-novel/ch25.html">
       <img class="cover" src="covers/ruxu-480.jpg" alt="《锈墟》封面：检修工眺望锈蚀废土都市与三族身影" width="480" height="640">
       <span>
         <h3>锈墟</h3>
         <span class="genre">史诗科幻 · 三族共存</span>
         <p class="desc">沉睡两百余年的底层检修工醒来，世界已分裂为原生 AI、飞升者与碳基残余人类。</p>
-        <p class="meta">连载中 · 25 章 / 约 2.7 万字</p>
-        <span class="cta">继续阅读 第 25 章 →</span>
+        <p class="meta" data-meta>连载中 · 25 章 / 约 2.7 万字</p>
+        <span class="cta" data-cta>继续阅读 第 25 章 →</span>
       </span>
     </a>
   </div>
@@ -186,6 +186,57 @@
   <span>© 宋无极</span>
   <span><a href="https://github.com/songdeveloper">github.com/songdeveloper</a></span>
 </footer>
+
+<script>
+/* 页面空闲时读取两本小说的目录页，自动同步最新章数、字数与最新章节链接；
+   目录页内的章节条目标记为 .toc a[href^="chNN.html"]，含 .n 章节号 / .d 字数。
+   读取失败时保留卡片里的静态兜底文案。 */
+(function () {
+  var novels = [
+    { path: '/juezhan-yanjing/', name: 'juezhan-yanjing' },
+    { path: '/rust-novel/', name: 'rust-novel' }
+  ];
+  function fmtWords(n) {
+    return n >= 10000 ? (n / 10000).toFixed(1) + ' 万字' : n + ' 字';
+  }
+  function refresh(item) {
+    var card = document.querySelector('.novel[data-novel="' + item.name + '"]');
+    if (!card || !window.fetch || !window.DOMParser) return;
+    fetch(item.path + 'index.html', { cache: 'no-cache' })
+      .then(function (res) {
+        if (!res.ok) throw new Error(res.status);
+        return res.text();
+      })
+      .then(function (text) {
+        var doc = new DOMParser().parseFromString(text, 'text/html');
+        var links = doc.querySelectorAll('.toc a[href]');
+        var last = null, count = 0, total = 0;
+        for (var i = 0; i < links.length; i++) {
+          var href = links[i].getAttribute('href') || '';
+          if (!/^ch\d+\.html$/.test(href)) continue;
+          count++;
+          last = links[i];
+          var d = links[i].querySelector('.d');
+          var m = d && d.textContent.match(/\d+/);
+          if (m) total += parseInt(m[0], 10);
+        }
+        if (!last) return;
+        var href = last.getAttribute('href');
+        var nEl = last.querySelector('.n');
+        var num = parseInt(nEl ? nEl.textContent : href.replace(/\D/g, ''), 10) || count;
+        card.setAttribute('href', item.path + href);
+        var meta = card.querySelector('[data-meta]');
+        if (meta) meta.textContent = '连载中 · ' + count + ' 章' + (total ? ' / 约 ' + fmtWords(total) : '');
+        var cta = card.querySelector('[data-cta]');
+        if (cta) cta.textContent = '继续阅读 第 ' + num + ' 章 →';
+      })
+      .catch(function () {});
+  }
+  function run() { novels.forEach(refresh); }
+  if ('requestIdleCallback' in window) requestIdleCallback(run, { timeout: 2000 });
+  else window.addEventListener('load', run);
+})();
+</script>
 
 </body>
 </html>
