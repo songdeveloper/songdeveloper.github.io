@@ -205,8 +205,8 @@
 </footer>
 
 <button id="music" title="播放背景音乐：春庭雪" aria-label="播放/暂停背景音乐">♪</button>
-<!-- 用 https 避免混合内容拦截；preload=none 不占首屏带宽 -->
-<audio id="bgm" preload="none" loop src="https://music.163.com/song/media/outer/url?id=1831798651.mp3"></audio>
+<!-- 网易云 outer 外链已失效（返回 HTML），音频需自托管：把 mp3 放到仓库 assets/bgm.mp3 -->
+<audio id="bgm" preload="none" loop src="/assets/bgm.mp3"></audio>
 <script>
   // 浏览器自动播放策略下不做自动播放，首次点击按钮即为用户交互，可直接出声
   var btn = document.getElementById('music'), audio = document.getElementById('bgm');
